@@ -1,0 +1,42 @@
+- board is int[][], of INDICES, to a std::vector PIECE_SET
+    - allows mutability of pieces, while keeping immutable "identity"
+
+- Piece subclasses MUST be VERY EASILY modified, without tweaking *every* file to implement a general change
+    - should use "archetypes" which classify "types" of moves, then different archetypes can be added to each 
+    piece, and pieces rulesets can thus be defined in that way
+        - implement flexible ways of combining and qualifying archetypes (direction, range, etc.)
+    - Piece ITSELF should implement almost all of its member functions, which Piece Subclasses then call
+        - and only the MOST SPECIFIC functions should be virtual and overrided
+            - (even those should have as much logic as possible called from Piece)
+
+- a Move needs several things:
+    - to be *generalizable* -> so, a "move" should be encoded as [updates] and [deletes]
+    - HOWEVER, also to encode the *actual piece* that moved
+        - AND, the "move" -> because, on INPUT, a move will be (Coord start, Coord, end)
+            - so there must be revertibility between these two types
+- SO YEAH, ACTUALLY, THERE'LL BE *TWO* 'MOVE' TYPES
+
+- function calls should NOT be passed all around, back and forth
+    - centralize functions calls in board 
+        - as in, for getMoves(), a move is passed in, a piece is called for a list of unvalidatedMoves, and then 
+        further validation, by board state, is done in Board
+        - for validateMove(), a move is passed in, sent to piece, a PACKAGED MOVE ([updates] [deletes]) sent back
+        out, and then validated by board state in Board
+        - SO, validateMove() and getMoves() are called on BOARD, rather than a Piece
+            - BUT, pay attention to what type is being passed back and forth for Move
+                - cuz there'll be two types, actually, so there should only be one conversion for any given process
+                    - BUT, should also be consistency in how things are passed around, even across different 
+                    functions, as much as possible
+
+- GENERAL PRACTICE AND SAFETY:
+    - do NOT write anything that is *dangerous*
+    - every function should work on some "BASIS FUNCTIONS", which are *guaranteed* not to break
+        - so that stupid errors don't kill the program
+    - altho we're already avoiding using pointers so shouldn't be too big of a problem, but still
+    - AND, functions that can "fail" need to return status
+        - or, everything needs to be validated first
+        - in essence, nothing can fail without being undetected as having failed (not only safety, but also
+        transparency)
+
+
+
