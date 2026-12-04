@@ -40,7 +40,7 @@ void Board::initPieceSet(const int initialPieceCount, const Piece *pieces[]){
 
 ErrorType Board::validateMove(const Coord &c1, const Coord &c2) {
 
-    if (!c1.validate() || !c2.validate()) return ErrorType::InvalidCoordinates;
+    if (!c1.validate() || !c2.validate()) return ErrorType::InvalidCoordinate;
 
     int piece = getPiece(c1);
     if (piece == Constants::BOARD_NULL_PIECE) return ErrorType::NoPiece;
@@ -62,4 +62,58 @@ ErrorType Board::validateMove(const Coord &c1, const Coord &c2) {
     ErrorType finalBoardCheck = rulesetObject.validateFinalBoardstate(moveResult);
 
     return finalBoardCheck;
+
+}
+
+ErrorType Board::validateGetMovesInput(const Coord &c1){
+
+    if (!c1.validate()) return ErrorType::InvalidCoordinate;
+
+    int piece = getPiece(c1);
+    if (piece == Constants::BOARD_NULL_PIECE) return ErrorType::NoPiece;
+
+    Piece *actualPiece = AccessPiece(piece);
+
+    int piecePlayer = actualPiece->getPlayer();
+    if (piecePlayer != currentPlayer) return ErrorType::UnownedPiece;
+
+}
+
+ListCommand Board::getValidMoveCommands(const Coord &c1){
+
+    int piece = getPiece(c1);
+    Piece *actualPiece = AccessPiece(piece);
+    ListCommand unvalidatedMoveCommands = actualPiece->generateUnvalidatedMoveCommands(c1); 
+    ListCommand validCommands;
+
+    for (auto command : unvalidatedMoveCommands){
+
+        if (validateMove(command.getStart(), command.getEnd()) == ErrorType::Valid){
+            validCommands.add(command);
+        }
+
+    }
+
+    return validCommands;
+
+}
+
+ListResult Board::getValidMoveResults(const Coord &c1){
+
+    int piece = getPiece(c1);
+    Piece *actualPiece = AccessPiece(piece);
+    ListCommand unvalidatedMoveCommands = actualPiece->generateUnvalidatedMoveCommands(c1); 
+    ListResult validResults;
+
+    for (auto command : unvalidatedMoveCommands){
+
+        if (validateMove(command.getStart(), command.getEnd()) == ErrorType::Valid){
+            MoveResult result = generateMoveResult(command);
+            validResults.add(result);
+        }
+
+    }
+
+    return validResults;
+
 }

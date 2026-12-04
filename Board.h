@@ -10,6 +10,7 @@
 #include "MoveResult.h"
 #include "MoveEncoder.h"
 #include "ErrorType.h"
+#include "ListResult.h"
 
 class Board{
 
@@ -46,11 +47,12 @@ class Board{
     int countPiecesOnBoard() const;
 
     ErrorType validateMove(const Coord &c1, const Coord &c2);
-    ListCommand getValidMoves(const Coord &c1);
+    ErrorType validateGetMovesInput(const Coord &c1);
+    ListCommand getValidMoveCommands(const Coord &c1);
+    ListResult getValidMoveResults(const Coord &c1);
     
     MoveResult generateMoveResult(const MoveCommand &move);
       
 };
-
 
 #endif

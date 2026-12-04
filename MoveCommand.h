@@ -16,7 +16,9 @@ class MoveCommand {
     MoveCommand(int piece, const Coord &start, const Coord &end, const MoveEncoder &moveEncoder)
      : piece{piece}, start{start}, end{end}, moveEncoder{moveEncoder} {}
     
-    int getPiece();
+    int getPiece() const;
+    Coord getStart() const;
+    Coord getEnd() const;
 
 };
 
