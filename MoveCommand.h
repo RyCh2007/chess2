@@ -9,11 +9,12 @@ class MoveCommand {
     int piece;
     Coord start;
     Coord end;
-    MoveEncoder MoveEncoder;
+    MoveEncoder moveEncoder;
 
     public:
 
-    MoveCommand(int piece, const Coord &start, const Coord &end) : piece{piece}, start{start}, end{end} {}
+    MoveCommand(int piece, const Coord &start, const Coord &end, const MoveEncoder &moveEncoder)
+     : piece{piece}, start{start}, end{end}, moveEncoder{moveEncoder} {}
     
     int getPiece();
 

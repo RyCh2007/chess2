@@ -1,6 +1,7 @@
 #include "Board.h"
 #include "Constants.h"
 #include "CopyBoard.h"
+#include "Ruleset.h"
 
 Board::Board(){
 
@@ -20,7 +21,7 @@ void Board::initBoard(const int initialState[Constants::BOARD_SIZE_Y][Constants:
 
         for (int x = 0; x < Constants::BOARD_SIZE_X; x++){
             
-            int xIndex = x;
+            xIndex = x;
             int piece = initialState[yIndex][xIndex];
             setPiece(x, y, piece);
 
@@ -51,8 +52,14 @@ ErrorType Board::validateMove(const Coord &c1, const Coord &c2) {
 
     if (!actualPiece->validateMoveNaive(c1, c2)) return ErrorType::InvalidMove;
 
-    CopyBoard copy = CopyBoard(*this);
+    MoveCommand moveCommand = actualPiece->generateUnvalidatedMoveCommand(c1, c2);
+    Ruleset rulesetObject = Ruleset(*this); //REMINDER: Ruleset is constructed with an optimized copy of *this, a CopyBoard
 
+    ErrorType moveUpdateCheck = rulesetObject.validateMoveNaive(moveCommand);
+    if (moveUpdateCheck != ErrorType::Valid) return moveUpdateCheck;
     
+    MoveResult moveResult = rulesetObject.generateMoveResult(moveCommand);
+    ErrorType finalBoardCheck = rulesetObject.validateFinalBoardstate(moveResult);
 
+    return finalBoardCheck;
 }

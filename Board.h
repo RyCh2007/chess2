@@ -38,15 +38,17 @@ class Board{
     void setPlayer(const int player);
     Piece *AccessPiece(int piece);
 
-    bool updateBoardstate(MoveEncoder encoder); //calls Ruleset
+    bool updateBoardstate(const MoveEncoder &encoder); //calls Ruleset
     bool validateBoardstate();
-    void move(MoveResult move);
+    void move(const MoveResult &move);
 
-    void addPieceToSet(const Piece *piece);
+    void addPieceToSet(const Piece *&piece);
     int countPiecesOnBoard() const;
 
     ErrorType validateMove(const Coord &c1, const Coord &c2);
     ListCommand getValidMoves(const Coord &c1);
+    
+    MoveResult generateMoveResult(const MoveCommand &move);
       
 };
 

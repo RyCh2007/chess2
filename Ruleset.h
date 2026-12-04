@@ -3,13 +3,21 @@
 
 #include "Board.h"
 #include "CopyBoard.h"
-#include "Coord.h"
+#include "MoveCommand.h"
+#include "ErrorType.h"
 
 class Ruleset {
 
+    const Board &realBoard;
+    CopyBoard copyBoard;
+
     public:
 
-    Ruleset(const Board &board, CopyBoard copyBoard);
+    Ruleset(const Board &board) : realBoard{board}, copyBoard{CopyBoard{board}} {}
+
+    ErrorType validateMoveNaive(const MoveCommand &moveCommand);
+    MoveResult generateMoveResult(const MoveCommand &moveCommand);
+    ErrorType validateFinalBoardstate(const MoveResult &moveResult);
     
 };
 
