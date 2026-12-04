@@ -19,9 +19,9 @@ class Coord {
     int getY() const;
     bool validate() const;
     void move(const Coord &other);
-    bool isDiagonal(const Coord &other);
-    bool isStraight(const Coord &other);
-    Coord getDiagonalOrStraightVector(const Coord &other);
+    bool isDiagonal(const Coord &other) const;
+    bool isStraight(const Coord &other) const;
+    Coord getDiagonalOrStraightVector(const Coord &other) const;
     
 };
 

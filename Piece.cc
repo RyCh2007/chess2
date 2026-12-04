@@ -11,3 +11,11 @@ bool Piece::getMoved() const{
 void Piece::setMoved(const bool b){
     moved = b;
 }
+
+ErrorType Piece::validateMoveNaive(const Coord &c1, const Coord &c2, const PieceType &p) const{
+
+    if (!c1.validate() || !c2.validate()) return ErrorType::InvalidCoordinate;
+
+    return this->validateMoveByPieceNaive(c1, c2, p);
+
+}

@@ -53,7 +53,7 @@ ErrorType Board::validateMove(const Coord &c1, const Coord &c2, const PieceType 
     ErrorType pieceCheck = actualPiece->validateMoveNaive(c1, c2, p);
     if (pieceCheck != ErrorType::Valid) return pieceCheck;
 
-    MoveCommand moveCommand = actualPiece->generateUnvalidatedMoveCommand(c1, c2, p);
+    MoveCommand moveCommand = actualPiece->generateUnvalidatedMoveCommand(piece, c1, c2, p);
     Ruleset rulesetObject = Ruleset(*this); //REMINDER: Ruleset is constructed with an optimized copy of *this, a CopyBoard
 
     ErrorType moveUpdateCheck = rulesetObject.validateMoveNaive(moveCommand);
@@ -84,7 +84,7 @@ ListCommand Board::getValidMoveCommands(const Coord &c1){
 
     int piece = getPiece(c1);
     Piece *actualPiece = AccessPiece(piece);
-    ListCommand unvalidatedMoveCommands = actualPiece->generateUnvalidatedMoveCommands(c1); 
+    ListCommand unvalidatedMoveCommands = actualPiece->generateUnvalidatedMoveCommands(piece, c1); 
     ListCommand validCommands;
 
     for (auto command : unvalidatedMoveCommands){
@@ -103,7 +103,7 @@ ListResult Board::getValidMoveResults(const Coord &c1){
 
     int piece = getPiece(c1);
     Piece *actualPiece = AccessPiece(piece);
-    ListCommand unvalidatedMoveCommands = actualPiece->generateUnvalidatedMoveCommands(c1); 
+    ListCommand unvalidatedMoveCommands = actualPiece->generateUnvalidatedMoveCommands(piece, c1); 
     ListResult validResults;
 
     for (auto command : unvalidatedMoveCommands){

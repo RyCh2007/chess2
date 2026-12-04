@@ -35,17 +35,17 @@ void Coord::move(const Coord &other){
     this->y += other.y;
 }
 
-bool Coord::isDiagonal(const Coord &other){
+bool Coord::isDiagonal(const Coord &other) const{
     Coord distance = other - *this;
     return (distance.getX() == distance.getY()) || (distance.getX() == (distance.getY() * -1));
 }
 
-bool Coord::isStraight(const Coord &other){
+bool Coord::isStraight(const Coord &other) const{
     Coord distance = other - *this;
     return (distance.getX() == 0) || (distance.getY() == 0);
 }
 
-Coord Coord::getDiagonalOrStraightVector(const Coord &other){
+Coord Coord::getDiagonalOrStraightVector(const Coord &other) const{
 
     if (*this == other){
         return Coord(0, 0);
