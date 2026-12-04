@@ -52,6 +52,9 @@ class Board{
     ListResult getValidMoveResults(const Coord &c1);
     
     MoveResult generateMoveResult(const MoveCommand &move);
+
+    void undo();
+    void redo();
       
 };
 

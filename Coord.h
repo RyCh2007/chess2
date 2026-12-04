@@ -21,6 +21,7 @@ class Coord {
     void move(const Coord &other);
     bool isDiagonal(const Coord &other);
     bool isStraight(const Coord &other);
+    Coord getDiagonalOrStraightVector(const Coord &other);
     
 };
 

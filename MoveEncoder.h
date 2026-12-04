@@ -6,8 +6,10 @@ class MoveEncoder {
     bool canCapture = false;
     bool mustCapture = false;
     bool canJump = false;
-    bool mustJump = false;
     bool mustCastle = false;
+
+    //unused:
+    bool mustJump = false;
 
     public:
 

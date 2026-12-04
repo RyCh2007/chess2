@@ -23,10 +23,12 @@ class MoveResult {
      : piece{piece}, command{command}, insertions{insertions}, insertionMetadata{insertionMetadata}, 
      deletions{deletions}, deletionMetadata{deletionMetadata} {}
     
-    int getPiece();
-    MoveCommand getCommand(); 
+    int getPiece() const;
+    MoveCommand getCommand() const; 
     const std::vector<std::pair<Coord, int>> &getInsertions() const;
-    const std::vector<bool> &getMetadata() const;
+    const std::vector<std::pair<PieceType, bool>> &getInsertionMetadata() const;
+    const std::vector<std::pair<Coord, int>> &getDeletions() const;
+    const std::vector<std::pair<PieceType, bool>> &getDeletionMetadata() const;
 
 };
 

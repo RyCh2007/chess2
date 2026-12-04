@@ -17,7 +17,7 @@ class Piece {
 
     int getPlayer() const;
     bool getMoved() const;
-    void setMoved(bool moved);
+    void setMoved(const bool b);
 
     virtual PieceType getType() const = 0;
     virtual bool validateMoveNaive(const Coord &c1, const Coord &c2) const = 0;
