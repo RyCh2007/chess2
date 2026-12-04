@@ -4,6 +4,7 @@
 enum class ErrorType { //add more later, to be used as communication layer
     Valid,
     InvalidCoordinate,
+    SameCoordinate,
     NoPiece,
     UnownedPiece,
     InvalidMove,

@@ -6,11 +6,11 @@ void MoveEncoder::setCanCapture(const bool b){
 void MoveEncoder::setMustCapture(const bool b){
     mustCapture = b;
 }
-void MoveEncoder::setCanJump(const bool b){
-    canJump = b;
+void MoveEncoder::setVerifyPath(const bool b){
+    verifyPath = b;
 }
-void MoveEncoder::setMustJump(const bool b){
-    mustJump = b;
+void MoveEncoder::setVerifyPathNoChecks(const bool b){
+    verifyPathNoChecks = b;
 }
 void MoveEncoder::setMustCastle(const bool b){
     mustCastle = b;
@@ -21,6 +21,9 @@ void MoveEncoder::setCanPromote(const bool b){
 void MoveEncoder::setMustPromote(const bool b){
     mustPromote = b;
 }
+void MoveEncoder::setUseDirectPath(const bool b){
+    useDirectPath = b;
+}
 
 bool MoveEncoder::getCanCapture() const{
     return canCapture;
@@ -28,11 +31,11 @@ bool MoveEncoder::getCanCapture() const{
 bool MoveEncoder::getMustCapture() const{
     return mustCapture;
 }
-bool MoveEncoder::getCanJump() const{
-    return canJump;
+bool MoveEncoder::getVerifyPath() const{
+    return verifyPath;
 }
-bool MoveEncoder::getMustJump() const{
-    return mustJump;
+bool MoveEncoder::getVerifyPathNoChecks() const{
+    return verifyPathNoChecks;
 }
 bool MoveEncoder::getMustCastle() const{
     return mustCastle;
@@ -42,4 +45,7 @@ bool MoveEncoder::getCanPromote() const{
 }
 bool MoveEncoder::getMustPromote() const{
     return mustPromote;
+}
+bool MoveEncoder::getUseDirectPath() const{
+    return useDirectPath;
 }

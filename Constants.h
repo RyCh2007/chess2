@@ -1,6 +1,7 @@
 #ifndef CONSTANTS_H
 #define CONSTANTS_H
 
+#include <vector>
 #include "Piece.h"
 #include "Pieces/Pawn.h"
 #include "Pieces/Knight.h"
@@ -50,6 +51,14 @@ namespace Constants{
         p1, p2, p3, p4, p5, p6, p7, p8,
         r1, n1, b1, q1, k1, b2, n2, r2
     };
+
+    const std::vector<Coord> BISHOP_MOVE_VECTORS = {Coord(1, 1), Coord(1, -1), Coord(-1, 1), Coord(-1, -1)};
+    const std::vector<Coord> ROOK_MOVE_VECTORS = {Coord(1, 0), Coord(-1, 0), Coord(0, 1), Coord(0, -1)};
+    const std::vector<Coord> QUEEN_MOVE_VECTORS = {Coord(1, 1), Coord(1, -1), Coord(-1, 1), Coord(-1, -1), 
+        Coord(1, 0), Coord(-1, 0), Coord(0, 1), Coord(0, -1)};
+    const std::vector<Coord> KNIGHT_MOVE_VECTORS = {Coord(1, 2), Coord(2, 1), Coord(2, -1), Coord(1, -2), Coord(-1, -2), 
+        Coord(-2, -1), Coord(-2, 1), Coord(-1, 2)};
+
 
 }
 

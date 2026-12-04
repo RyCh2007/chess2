@@ -42,6 +42,8 @@ ErrorType Board::validateMove(const Coord &c1, const Coord &c2, const PieceType 
 
     if (!c1.validate() || !c2.validate()) return ErrorType::InvalidCoordinate;
 
+    if (c1 == c2) return ErrorType::SameCoordinate;
+
     int piece = getPiece(c1);
     if (piece == Constants::BOARD_NULL_PIECE) return ErrorType::NoPiece;
 

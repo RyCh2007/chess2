@@ -5,13 +5,12 @@ class MoveEncoder {
 
     bool canCapture = false;
     bool mustCapture = false;
-    bool canJump = false;
+    bool verifyPath = true;
+    bool verifyPathNoChecks = false;
     bool mustCastle = false;
     bool canPromote = false;
     bool mustPromote = false;
-
-    //unused:
-    bool mustJump = false;
+    bool useDirectPath = false;
 
     public:
 
@@ -19,19 +18,21 @@ class MoveEncoder {
 
     void setCanCapture(const bool b);
     void setMustCapture(const bool b);
-    void setCanJump(const bool b);
-    void setMustJump(const bool b);
+    void setVerifyPath(const bool b);
+    void setVerifyPathNoChecks(const bool b);
     void setMustCastle(const bool b);
     void setCanPromote(const bool b);
     void setMustPromote(const bool b);
+    void setUseDirectPath(const bool b);
 
     bool getCanCapture() const;
     bool getMustCapture() const;
-    bool getCanJump() const;
-    bool getMustJump() const;
+    bool getVerifyPath() const;
+    bool getVerifyPathNoChecks() const;
     bool getMustCastle() const;
     bool getCanPromote() const;
     bool getMustPromote() const;
+    bool getUseDirectPath() const;
 
 };
 

@@ -1,4 +1,5 @@
 #include "Bishop.h"
+#include "Constants.h"
 
 PieceType Bishop::getType() const {
     return PieceType::Bishop;
@@ -18,7 +19,8 @@ MoveCommand Bishop::generateUnvalidatedMoveCommand(const int piece, const Coord 
     MoveEncoder encoder;
     
     encoder.setCanCapture(true);
-    encoder.setCanJump(false); //unnecessary, but explicit
+    encoder.setUseDirectPath(true);
+    encoder.setVerifyPath(false); //unnecessary, but explicit
 
     return MoveCommand(piece, c1, c2, p, encoder);
 
@@ -27,23 +29,17 @@ MoveCommand Bishop::generateUnvalidatedMoveCommand(const int piece, const Coord 
 ListCommand Bishop::generateUnvalidatedMoveCommands(const int piece, const Coord &c1) const {
 
     Coord iterator = c1;
-    const int numVectors = 4;
-    Coord bishopMove1 = Coord(1, 1);
-    Coord bishopMove2 = Coord(1, -1);
-    Coord bishopMove3 = Coord(-1, 1);
-    Coord bishopMove4 = Coord(-1, -1);
-    Coord bishopVectors[numVectors] = {bishopMove1, bishopMove2, bishopMove3, bishopMove4};
-
     ListCommand commandList;
     
     MoveEncoder encoder;
     encoder.setCanCapture(true);
-    encoder.setCanJump(false); //unnecessary, but explicit
+    encoder.setUseDirectPath(true);
+    encoder.setVerifyPath(false); //unnecessary, but explicit
 
     PieceType p = PieceType::NULL_PROMOTION;
 
-    for (int i = 0; i < numVectors; i++){
-        Coord vector = bishopVectors[i];
+    for (Coord vector : Constants::BISHOP_MOVE_VECTORS){
+
         iterator.move(vector);
 
         while(iterator.validate()){

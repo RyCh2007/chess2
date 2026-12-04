@@ -16,6 +16,8 @@ ErrorType Piece::validateMoveNaive(const Coord &c1, const Coord &c2, const Piece
 
     if (!c1.validate() || !c2.validate()) return ErrorType::InvalidCoordinate;
 
+    if (c1 == c2) return ErrorType::SameCoordinate;
+
     return this->validateMoveByPieceNaive(c1, c2, p);
 
 }
