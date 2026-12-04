@@ -1,5 +1,5 @@
-#ifndef MOVEENCODER_H
-#define MOVEENCODER_H
+#ifndef MOVE_ENCODER_H
+#define MOVE_ENCODER_H
 
 class MoveEncoder {
 

@@ -1,5 +1,5 @@
-#ifndef MOVECOMMAND_H
-#define MOVECOMMAND_H
+#ifndef MOVE_COMMAND_H
+#define MOVE_COMMAND_H
 
 #include "Coord.h"
 

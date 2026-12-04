@@ -7,15 +7,12 @@
 
 class Piece {
 
-    int colour;
+    int player;
     bool moved = false;
 
     public:
 
-    Piece(const int colour);
-    Piece(const int colour, const bool moved);
-
-    int getColour() const;
+    int getPlayer() const;
     bool getMoved() const;
     void setMoved(bool moved);
 

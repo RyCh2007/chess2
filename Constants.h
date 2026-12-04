@@ -20,7 +20,7 @@ namespace Constants{
     const int BOARD_NULL_PIECE = -1;
     const int n = BOARD_NULL_PIECE;
 
-    const int INIT_BOARDSTATE[BOARD_SIZE_X][BOARD_SIZE_Y] = 
+    const int INIT_BOARDSTATE[BOARD_SIZE_Y][BOARD_SIZE_X] = 
     {
         {24, 25, 26, 27, 28, 29, 30, 31},
         {16, 17, 18, 19, 20, 21, 22, 23},
@@ -46,7 +46,7 @@ namespace Constants{
 
     const Piece *INIT_PIECESET[INIT_PIECECOUNT] = {
         R1, N1, B1, Q1, K1, B2, N2, R2,
-        P1, P2, P3, P4, P5, P6, P6, P8,
+        P1, P2, P3, P4, P5, P6, P7, P8,
         p1, p2, p3, p4, p5, p6, p7, p8,
         r1, n1, b1, q1, k1, b2, n2, r2
     };

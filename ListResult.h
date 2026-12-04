@@ -1,5 +1,5 @@
-#ifndef MOVERESULTLIST_H
-#define MOVERESULTLIST_H
+#ifndef LIST_RESULT_H
+#define LIST_RESULT_H
 
 #include <vector>
 #include "MoveResult.h"

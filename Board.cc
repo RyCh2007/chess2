@@ -1,8 +1,53 @@
 #include "Board.h"
+#include "Constants.h"
 
 Board::Board(){
 
-    initBoard();
-    initPieceSet;
+    initBoard(Constants::INIT_BOARDSTATE);
+    initPieceSet(Constants::INIT_PIECECOUNT, Constants::INIT_PIECESET);
+
+}
+
+void Board::initBoard(const int initialState[Constants::BOARD_SIZE_Y][Constants::BOARD_SIZE_X]) {
+
+    int xIndex;
+    int yIndex;
+
+    for (int y = 0; y < Constants::BOARD_SIZE_Y; y++){
+
+        yIndex = Constants::BOARD_SIZE_Y - y - 1;
+
+        for (int x = 0; x < Constants::BOARD_SIZE_X; x++){
+            
+            int xIndex = x;
+            int piece = initialState[yIndex][xIndex];
+            setPiece(x, y, piece);
+
+        }
+    }
+
+}
+
+void Board::initPieceSet(const int initialPieceCount, const Piece *pieces[]){
+
+    for (int i = 0; i < initialPieceCount; i++){
+        addPieceToSet(pieces[i]);
+    }
+
+}
+
+ErrorType Board::validateMove(const Coord &c1, const Coord &c2) {
+
+    if (!c1.validate() || !c2.validate()) return ErrorType::InvalidCoordinates;
+
+    int piece = getPiece(c1);
+    if (piece == Constants::BOARD_NULL_PIECE) return ErrorType::NoPiece;
+
+    Piece *actualPiece = AccessPiece(piece);
+
+    int piecePlayer = actualPiece->getPlayer();
+    if (piecePlayer != currentPlayer) return ErrorType::UnownedPiece;
+
+    if (!actualPiece->validateMoveNaive(c1, c2)) return ErrorType::InvalidMove;
 
 }

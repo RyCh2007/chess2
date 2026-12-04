@@ -1,5 +1,5 @@
-#ifndef GAMELIST_H
-#define GAMELIST_H
+#ifndef LIST_GAME_H
+#define LIST_GAME_H
 
 #include <vector>
 #include <moveCommand.h>

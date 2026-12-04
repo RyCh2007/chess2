@@ -9,16 +9,18 @@
 #include "MoveCommand.h"
 #include "MoveResult.h"
 #include "MoveEncoder.h"
+#include "ErrorType.h"
 
 class Board{
 
-    int board[Constants::BOARD_SIZE_X][Constants::BOARD_SIZE_Y];
+    int board[Constants::BOARD_SIZE_Y][Constants::BOARD_SIZE_X];
     std::vector<Piece> pieceSet;
     ListGame gameList;
+    int currentPlayer;
 
     public:
 
-    void initBoard(int initialState[Constants::BOARD_SIZE_X][Constants::BOARD_SIZE_Y]); 
+    void initBoard(const int initialState[Constants::BOARD_SIZE_Y][Constants::BOARD_SIZE_X]); 
     //validate first
 
     void initPieceSet(const int initialPieceCount, const Piece *pieces[]); 
@@ -27,13 +29,22 @@ class Board{
     int getPiece(const Coord &c) const;
     int getPiece(const int x, const int y) const;
     void setPiece(const Coord &c, const int piece);
-    void setPiece(const int x, const int y);
+    void setPiece(const int x, const int y, const int piece);
     void removePiece(const Coord &c);
     void removePiece(const int x, const int y);
+    int getPlayer() const;
+    void setPlayer(const int player);
+    Piece *AccessPiece(int piece);
 
-    bool updateBoardstate(MoveEncoder encoder);
+    bool updateBoardstate(MoveEncoder encoder); //calls Ruleset
     bool validateBoardstate();
     void move(MoveResult move);
+
+    void addPieceToSet(const Piece *piece);
+    int countPiecesOnBoard() const;
+
+    ErrorType validateMove(const Coord &c1, const Coord &c2);
+    ListCommand getValidMoves(const Coord &c1);
       
 };
 

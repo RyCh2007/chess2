@@ -1,5 +1,5 @@
-#ifndef MOVERESULT_H
-#define MOVERESULT_H
+#ifndef MOVE_RESULT_H
+#define MOVE_RESULT_H
 
 #include <vector>
 #include <utility>

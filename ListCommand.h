@@ -1,5 +1,5 @@
-#ifndef MOVECOMMANDLIST_H
-#define MOVECOMMANDLIST_H
+#ifndef LIST_COMMAND_H
+#define LIST_COMMAND_H
 
 #include <vector>
 #include "MoveCommand.h"
