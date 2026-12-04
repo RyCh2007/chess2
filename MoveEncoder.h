@@ -11,6 +11,8 @@ class MoveEncoder {
 
     public:
 
+    MoveEncoder() = default;
+
     void setCanCapture(const bool b);
     void setMustCapture(const bool b);
     void setCanJump(const bool b);

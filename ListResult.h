@@ -10,6 +10,8 @@ class ListResult {
 
     public:
 
+    ListResult() = default;
+
     void add(const MoveResult &move);
     void add(const ListResult &other);
     int getLength() const;

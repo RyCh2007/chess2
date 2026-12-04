@@ -20,6 +20,8 @@ class Board{
 
     public:
 
+    Board();
+
     void initBoard(const int initialState[Constants::BOARD_SIZE_Y][Constants::BOARD_SIZE_X]); 
     //validate first
 

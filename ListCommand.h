@@ -10,6 +10,8 @@ class ListCommand {
 
     public:
 
+    ListCommand() = default;
+
     void add(const MoveCommand &move);
     void add(const ListCommand &other);
     int getLength() const;

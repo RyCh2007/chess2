@@ -11,6 +11,8 @@ class ListGame {
 
 public:
 
+    ListGame() = default;
+
     void add(const MoveCommand &move);
     int getLength() const;
     std::vector<MoveCommand>::const_iterator begin() const;

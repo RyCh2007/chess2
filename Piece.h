@@ -12,6 +12,9 @@ class Piece {
 
     public:
 
+    Piece(const int player) : player{player} {}
+    Piece(const int player, const int moved) : player{player}, moved{moved} {}
+
     int getPlayer() const;
     bool getMoved() const;
     void setMoved(bool moved);

@@ -1,5 +1,6 @@
 #include "Board.h"
 #include "Constants.h"
+#include "CopyBoard.h"
 
 Board::Board(){
 
@@ -49,5 +50,9 @@ ErrorType Board::validateMove(const Coord &c1, const Coord &c2) {
     if (piecePlayer != currentPlayer) return ErrorType::UnownedPiece;
 
     if (!actualPiece->validateMoveNaive(c1, c2)) return ErrorType::InvalidMove;
+
+    CopyBoard copy = CopyBoard(*this);
+
+    
 
 }

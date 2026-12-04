@@ -9,6 +9,7 @@ class Coord {
     public:
 
     Coord(const int x, const int y) : x{x}, y{y} {}
+    
     Coord operator+(const Coord &other) const;
     Coord operator-(const Coord &other) const;
     bool operator==(const Coord &other) const;
