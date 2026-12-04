@@ -1,0 +1,28 @@
+#ifndef MOVEENCODER_H
+#define MOVEENCODER_H
+
+class MoveEncoder {
+
+    bool canCapture = false;
+    bool mustCapture = false;
+    bool canJump = false;
+    bool mustJump = false;
+    bool mustCastle = false;
+
+    public:
+
+    void setCanCapture(const bool b);
+    void setMustCapture(const bool b);
+    void setCanJump(const bool b);
+    void setMustJump(const bool b);
+    void setMustCastle(const bool b);
+
+    bool getCanCapture() const;
+    bool getMustCapture() const;
+    bool getCanJump() const;
+    bool getMustJump() const;
+    bool getMustCastle() const;
+
+};
+
+#endif

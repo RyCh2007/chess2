@@ -5,6 +5,10 @@
 #include "Constants.h"
 #include "Piece.h"
 #include "Coord.h"
+#include "ListGame.h"
+#include "MoveCommand.h"
+#include "MoveResult.h"
+#include "MoveEncoder.h"
 
 class Board{
 
@@ -22,7 +26,10 @@ class Board{
     int getPiece(const Coord &c) const;
     void setPiece(const Coord &c, const int piece);
     void removePiece(const Coord &c);
+
+    bool updateBoardstate(MoveEncoder encoder);
     bool validateBoardstate();
+    void move(MoveResult move);
       
 };
 

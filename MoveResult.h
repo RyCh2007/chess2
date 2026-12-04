@@ -9,13 +9,16 @@ class MoveResult {
 
     MoveCommand command;
     std::vector<std::pair<Coord, int>> insertions;
+    std::vector<bool> metadata;
 
     public:
 
     MoveResult(const MoveCommand &command, std::vector<std::pair<Coord, int>> insertions)
      : command{command}, insertions{insertions} {}
     int getPiece();
-    MoveCommand getCommand();
+    MoveCommand getCommand(); 
+    const std::vector<std::pair<Coord, int>> &getInsertions() const;
+    const std::vector<bool> &getMetadata() const;
 
 };
 

@@ -2,9 +2,9 @@
 #define GAMELIST_H
 
 #include <vector>
-#include "MoveCommandList.h"
+#include <moveCommand.h>
 
-class GameList {
+class ListGame {
 
     std::vector<MoveCommand> list;
     int currentIndex = -1;
