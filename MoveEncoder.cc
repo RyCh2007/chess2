@@ -15,6 +15,12 @@ void MoveEncoder::setMustJump(const bool b){
 void MoveEncoder::setMustCastle(const bool b){
     mustCastle = b;
 }
+void MoveEncoder::setCanPromote(const bool b){
+    canPromote = b;
+}
+void MoveEncoder::setMustPromote(const bool b){
+    mustPromote = b;
+}
 
 bool MoveEncoder::getCanCapture() const{
     return canCapture;
@@ -30,4 +36,10 @@ bool MoveEncoder::getMustJump() const{
 }
 bool MoveEncoder::getMustCastle() const{
     return mustCastle;
+}
+bool MoveEncoder::getCanPromote() const{
+    return canPromote;
+}
+bool MoveEncoder::getMustPromote() const{
+    return mustPromote;
 }

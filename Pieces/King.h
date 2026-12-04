@@ -7,8 +7,8 @@ class King : public Piece {
 
     public:
     
-    King(const int colour);
-    King(const int colour, const bool moved);
+    King(const int colour) : Piece{colour} {}
+    King(const int colour, const bool moved) : Piece{colour, moved} {}
 
     virtual PieceType getType() const override;
     virtual bool validateMoveNaive(const Coord &c1, const Coord &c2) const override;

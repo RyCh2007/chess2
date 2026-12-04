@@ -38,7 +38,7 @@ void Board::initPieceSet(const int initialPieceCount, const Piece *pieces[]){
 
 }
 
-ErrorType Board::validateMove(const Coord &c1, const Coord &c2) {
+ErrorType Board::validateMove(const Coord &c1, const Coord &c2, const PieceType &p) {
 
     if (!c1.validate() || !c2.validate()) return ErrorType::InvalidCoordinate;
 
@@ -50,9 +50,10 @@ ErrorType Board::validateMove(const Coord &c1, const Coord &c2) {
     int piecePlayer = actualPiece->getPlayer();
     if (piecePlayer != currentPlayer) return ErrorType::UnownedPiece;
 
-    if (!actualPiece->validateMoveNaive(c1, c2)) return ErrorType::InvalidMove;
+    ErrorType pieceCheck = actualPiece->validateMoveNaive(c1, c2, p);
+    if (pieceCheck != ErrorType::Valid) return pieceCheck;
 
-    MoveCommand moveCommand = actualPiece->generateUnvalidatedMoveCommand(c1, c2);
+    MoveCommand moveCommand = actualPiece->generateUnvalidatedMoveCommand(c1, c2, p);
     Ruleset rulesetObject = Ruleset(*this); //REMINDER: Ruleset is constructed with an optimized copy of *this, a CopyBoard
 
     ErrorType moveUpdateCheck = rulesetObject.validateMoveNaive(moveCommand);
@@ -88,7 +89,7 @@ ListCommand Board::getValidMoveCommands(const Coord &c1){
 
     for (auto command : unvalidatedMoveCommands){
 
-        if (validateMove(command.getStart(), command.getEnd()) == ErrorType::Valid){
+        if (validateMove(command.getStart(), command.getEnd(), command.getPromotion()) == ErrorType::Valid){
             validCommands.add(command);
         }
 
@@ -107,7 +108,7 @@ ListResult Board::getValidMoveResults(const Coord &c1){
 
     for (auto command : unvalidatedMoveCommands){
 
-        if (validateMove(command.getStart(), command.getEnd()) == ErrorType::Valid){
+        if (validateMove(command.getStart(), command.getEnd(), command.getPromotion()) == ErrorType::Valid){
             MoveResult result = generateMoveResult(command);
             validResults.add(result);
         }

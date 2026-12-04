@@ -7,7 +7,8 @@ enum class PieceType {
     Queen,
     Knight,
     Bishop,
-    Rook
+    Rook,
+    NULL_PROMOTION
 };
 
 #endif

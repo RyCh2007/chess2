@@ -11,3 +11,7 @@ Coord MoveCommand::getStart() const{
 Coord MoveCommand::getEnd() const{
     return end;
 }
+
+PieceType MoveCommand::getPromotion() const{
+    return promotion;
+}

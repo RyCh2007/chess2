@@ -11,6 +11,7 @@
 #include "MoveEncoder.h"
 #include "ErrorType.h"
 #include "ListResult.h"
+#include "PieceType.h"
 
 class Board{
 
@@ -46,7 +47,7 @@ class Board{
     void addPieceToSet(const Piece *&piece);
     int countPiecesOnBoard() const;
 
-    ErrorType validateMove(const Coord &c1, const Coord &c2);
+    ErrorType validateMove(const Coord &c1, const Coord &c2, const PieceType &p);
     ErrorType validateGetMovesInput(const Coord &c1);
     ListCommand getValidMoveCommands(const Coord &c1);
     ListResult getValidMoveResults(const Coord &c1);

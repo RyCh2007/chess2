@@ -6,7 +6,10 @@ enum class ErrorType { //add more later, to be used as communication layer
     InvalidCoordinate,
     NoPiece,
     UnownedPiece,
-    InvalidMove
+    InvalidMove,
+    MissingPromotion,
+    ExtraneousPromotion,
+    InvalidPromotion
 };
 
 #endif
