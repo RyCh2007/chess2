@@ -14,18 +14,22 @@ class Board{
 
     int board[Constants::BOARD_SIZE_X][Constants::BOARD_SIZE_Y];
     std::vector<Piece> pieceSet;
+    ListGame gameList;
 
     public:
 
     void initBoard(int initialState[Constants::BOARD_SIZE_X][Constants::BOARD_SIZE_Y]); 
     //validate first
 
-    void initPieceSet(int initialPieces[]); 
+    void initPieceSet(const int initialPieceCount, const Piece *pieces[]); 
     //careful of index out of bounds, run through first and validate before setting pieces?
 
     int getPiece(const Coord &c) const;
+    int getPiece(const int x, const int y) const;
     void setPiece(const Coord &c, const int piece);
+    void setPiece(const int x, const int y);
     void removePiece(const Coord &c);
+    void removePiece(const int x, const int y);
 
     bool updateBoardstate(MoveEncoder encoder);
     bool validateBoardstate();

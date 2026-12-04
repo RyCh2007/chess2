@@ -1,0 +1,19 @@
+#ifndef ROOK_H
+#define ROOK_H
+
+#include "Piece.h"
+
+class Rook : public Piece {
+
+    public:
+    
+    Rook(const int colour);
+    Rook(const int colour, const bool moved);
+
+    virtual PieceType getType() const override;
+    virtual bool validateMoveNaive(const Coord &c1, const Coord &c2) const override;
+    virtual ListCommand generateUnvalidatedMoveCommands(const Coord &c1) const override;
+
+    };
+
+#endif
