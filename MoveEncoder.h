@@ -10,7 +10,7 @@ class MoveEncoder {
     bool mustCastle = false;
     bool canPromote = false;
     bool mustPromote = false;
-    bool useDirectPath = false;
+    bool useDirectPath = true;
 
     public:
 

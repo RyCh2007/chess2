@@ -24,10 +24,10 @@ class Board{
 
     Board();
 
-    void initBoard(const int initialState[Constants::BOARD_SIZE_Y][Constants::BOARD_SIZE_X]); 
+    void initBoard(const PieceType initialState[Constants::BOARD_SIZE_Y][Constants::BOARD_SIZE_X]); 
     //validate first
 
-    void initPieceSet(const int initialPieceCount, const Piece *pieces[]); 
+    //void initPieceSet(const int initialPieceCount, const Piece *pieces[]); 
     //careful of index out of bounds, run through first and validate before setting pieces?
 
     int getPiece(const Coord &c) const;
@@ -44,7 +44,7 @@ class Board{
     bool validateBoardstate();
     void move(const MoveResult &move);
 
-    void addPieceToSet(const Piece *&piece);
+    void addPieceToSet(const Piece *piece);
     int countPiecesOnBoard() const;
 
     ErrorType validateMove(const Coord &c1, const Coord &c2, const PieceType &p);

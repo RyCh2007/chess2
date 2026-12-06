@@ -30,7 +30,8 @@ MoveCommand Knight::generateUnvalidatedMoveCommand(const int piece, const Coord 
     MoveEncoder encoder;
     
     encoder.setCanCapture(true);
-    encoder.setVerifyPath(false); 
+    encoder.setVerifyPath(false);
+    encoder.setUseDirectPath(false); 
 
     return MoveCommand(piece, c1, c2, p, encoder);
 
@@ -44,6 +45,7 @@ ListCommand Knight::generateUnvalidatedMoveCommands(const int piece, const Coord
     MoveEncoder encoder;
     encoder.setCanCapture(true);
     encoder.setVerifyPath(false); 
+    encoder.setUseDirectPath(false);
 
     PieceType p = PieceType::NULL_PROMOTION;
 

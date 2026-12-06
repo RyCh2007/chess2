@@ -17,6 +17,8 @@ class Piece {
     Piece(const int player) : player{player} {}
     Piece(const int player, const int moved) : player{player}, moved{moved} {}
 
+    static Piece *CreatePiece(const PieceType &type); //only for board initialization
+
     int getPlayer() const;
     bool getMoved() const;
     void setMoved(const bool b);

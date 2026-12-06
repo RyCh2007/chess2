@@ -6,14 +6,15 @@
 Board::Board(){
 
     initBoard(Constants::INIT_BOARDSTATE);
-    initPieceSet(Constants::INIT_PIECECOUNT, Constants::INIT_PIECESET);
+    //initPieceSet(Constants::INIT_PIECECOUNT, Constants::INIT_PIECESET);
 
 }
 
-void Board::initBoard(const int initialState[Constants::BOARD_SIZE_Y][Constants::BOARD_SIZE_X]) {
+void Board::initBoard(const PieceType initialState[Constants::BOARD_SIZE_Y][Constants::BOARD_SIZE_X]) {
 
     int xIndex;
     int yIndex;
+    int pieceIndex = 0;
 
     for (int y = 0; y < Constants::BOARD_SIZE_Y; y++){
 
@@ -22,21 +23,26 @@ void Board::initBoard(const int initialState[Constants::BOARD_SIZE_Y][Constants:
         for (int x = 0; x < Constants::BOARD_SIZE_X; x++){
             
             xIndex = x;
-            int piece = initialState[yIndex][xIndex];
-            setPiece(x, y, piece);
+            PieceType type = initialState[yIndex][xIndex];
+            
+            if (type != PieceType::NULL_INIT) {
+                addPieceToSet(Piece::CreatePiece(type));
+                setPiece(x, y, pieceIndex);
+                pieceIndex++;
+            }
 
         }
     }
 
 }
 
-void Board::initPieceSet(const int initialPieceCount, const Piece *pieces[]){
+// void Board::initPieceSet(const int initialPieceCount, const Piece *pieces[]){
 
-    for (int i = 0; i < initialPieceCount; i++){
-        addPieceToSet(pieces[i]);
-    }
+//     for (int i = 0; i < initialPieceCount; i++){
+//         addPieceToSet(pieces[i]);
+//     }
 
-}
+// }
 
 ErrorType Board::validateMove(const Coord &c1, const Coord &c2, const PieceType &p) {
 

@@ -8,7 +8,9 @@ enum class PieceType {
     Knight,
     Bishop,
     Rook,
-    NULL_PROMOTION
+    NULL_PROMOTION,
+    P, p, N, n, B, b, R, r, Q, q, K, k, NULL_INIT //PieceTypes for board initialization
+
 };
 
 #endif
