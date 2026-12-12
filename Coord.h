@@ -12,6 +12,7 @@ class Coord {
     
     Coord operator+(const Coord &other) const;
     Coord operator-(const Coord &other) const;
+    Coord operator*(const int factor) const;
     bool operator==(const Coord &other) const;
     bool operator!=(const Coord &other) const;
 
@@ -21,6 +22,7 @@ class Coord {
     void move(const Coord &other);
     bool isDiagonal(const Coord &other) const;
     bool isStraight(const Coord &other) const;
+    bool isAligned(const Coord &other, const Coord &vector) const;
     Coord getDiagonalOrStraightVector(const Coord &other) const;
     
 };

@@ -19,15 +19,22 @@ void Piece::setMoved(const bool b){
     moved = b;
 }
 
-ErrorType Piece::validateMoveNaive(const Coord &c1, const Coord &c2, const PieceType &p) const{
-
-    if (!c1.validate() || !c2.validate()) return ErrorType::InvalidCoordinate;
-
-    if (c1 == c2) return ErrorType::SameCoordinate;
-
-    return this->validateMoveByPieceNaive(c1, c2, p);
-
+ErrorType Piece::validateMoveNaive(const Coord &c1, const Coord &c2, const PieceType &p) const {
+    
 }
+
+MoveCommand generateUnvalidatedMoveCommand(const int piece, const Coord &c1, const Coord &c2, const PieceType &promotion) const;
+ListCommand generateUnvalidatedMoveCommands(const int piece, const Coord &c1) const;
+
+// ErrorType Piece::validateMoveNaive(const Coord &c1, const Coord &c2, const PieceType &p) const{
+
+//     if (!c1.validate() || !c2.validate()) return ErrorType::InvalidCoordinate;
+
+//     if (c1 == c2) return ErrorType::SameCoordinate;
+
+//     return this->validateMoveByPieceNaive(c1, c2, p);
+
+// }
 
 Piece* Piece::CreatePiece(const PieceType &type) {
 

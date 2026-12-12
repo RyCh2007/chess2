@@ -1,6 +1,9 @@
 #ifndef MOVE_ENCODER_H
 #define MOVE_ENCODER_H
 
+#include <vector>
+#include "PieceType.h"
+
 class MoveEncoder {
 
     bool canCapture = false;
@@ -11,6 +14,7 @@ class MoveEncoder {
     bool canPromote = false;
     bool mustPromote = false;
     bool useDirectPath = true;
+    std::vector<PieceType> validPromotions = {PieceType::NULL_PROMOTION};
 
     public:
 
@@ -24,6 +28,7 @@ class MoveEncoder {
     void setCanPromote(const bool b);
     void setMustPromote(const bool b);
     void setUseDirectPath(const bool b);
+    void setValidPromotions(const std::vector<PieceType> promotions);
 
     bool getCanCapture() const;
     bool getMustCapture() const;
@@ -33,6 +38,7 @@ class MoveEncoder {
     bool getCanPromote() const;
     bool getMustPromote() const;
     bool getUseDirectPath() const;
+    std::vector<PieceType> getValidPromotions() const;
 
 };
 

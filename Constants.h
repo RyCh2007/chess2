@@ -30,13 +30,12 @@ namespace Constants{
         {R, N, B, Q, K, B, N, R}
     };
 
-    const std::vector<Coord> BISHOP_MOVE_VECTORS = {Coord(1, 1), Coord(1, -1), Coord(-1, 1), Coord(-1, -1)};
-    const std::vector<Coord> ROOK_MOVE_VECTORS = {Coord(1, 0), Coord(-1, 0), Coord(0, 1), Coord(0, -1)};
-    const std::vector<Coord> QUEEN_MOVE_VECTORS = {Coord(1, 1), Coord(1, -1), Coord(-1, 1), Coord(-1, -1), 
-        Coord(1, 0), Coord(-1, 0), Coord(0, 1), Coord(0, -1)};
-    const std::vector<Coord> KNIGHT_MOVE_VECTORS = {Coord(1, 2), Coord(2, 1), Coord(2, -1), Coord(1, -2), Coord(-1, -2), 
+    const std::vector<Coord> DIAGONAL_VECTORS = {Coord(1, 1), Coord(1, -1), Coord(-1, 1), Coord(-1, -1)};
+    const std::vector<Coord> STRAIGHT_VECTORS = {Coord(1, 0), Coord(-1, 0), Coord(0, 1), Coord(0, -1)};
+    const std::vector<Coord> KNIGHT_VECTORS = {Coord(1, 2), Coord(2, 1), Coord(2, -1), Coord(1, -2), Coord(-1, -2), 
         Coord(-2, -1), Coord(-2, 1), Coord(-1, 2)};
-    const std::vector<Coord> KING_CASTLE_VECTORS = {Coord(2, 0), Coord(-2, 0)};
+    Coord PLAYER1_FORWARD = {Coord(0, 1)};
+    Coord PLAYER2_FORWARD = {Coord(0, -1)};
 
 
 }

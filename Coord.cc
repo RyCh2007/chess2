@@ -10,6 +10,10 @@ Coord Coord::operator-(const Coord &other) const {
     return Coord(this->x - other.x, this->y - other.y);
 }
 
+Coord Coord::operator*(const int factor) const {
+    return Coord(this->x * factor, this->y * factor);
+}
+
 bool Coord::operator==(const Coord &other) const {
     return (this->x == other.x) && (this->y == other.y);
 }
@@ -43,6 +47,19 @@ bool Coord::isDiagonal(const Coord &other) const{
 bool Coord::isStraight(const Coord &other) const{
     Coord distance = other - *this;
     return (distance.getX() == 0) || (distance.getY() == 0);
+}
+
+bool Coord::isAligned(const Coord &other, const Coord &vector) const {
+    
+    Coord iterator = *this;
+
+    while (iterator.validate()){
+        if (iterator == other) return true;
+        iterator.move(vector);
+    }
+
+    return false;
+
 }
 
 Coord Coord::getDiagonalOrStraightVector(const Coord &other) const{

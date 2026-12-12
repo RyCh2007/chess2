@@ -24,6 +24,9 @@ void MoveEncoder::setMustPromote(const bool b){
 void MoveEncoder::setUseDirectPath(const bool b){
     useDirectPath = b;
 }
+void MoveEncoder::setValidPromotions(const std::vector<PieceType> promotions){
+    validPromotions = promotions;
+}
 
 bool MoveEncoder::getCanCapture() const{
     return canCapture;
@@ -48,4 +51,7 @@ bool MoveEncoder::getMustPromote() const{
 }
 bool MoveEncoder::getUseDirectPath() const{
     return useDirectPath;
+}
+std::vector<PieceType> MoveEncoder::getValidPromotions() const{
+    return validPromotions;
 }
